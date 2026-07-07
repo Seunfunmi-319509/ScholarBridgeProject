@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- Landing -->
+  <section id="landing" class="screen active">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="ScholarBridge.png" alt="ScholarBridge">
+        <span>ScholarBridge</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#">Discover</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="navigate('signin')">Log In</button>
+        <button class="btn btn-primary" onclick="navigate('signup')">Sign Up</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Your Bridge to<br><span class="highlight">Scholarship</span> Opportunities</h1>
+        <p>Discover, apply, and manage scholarships all in one place. ScholarBridge connects students with funding opportunities worldwide.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigate('signup')">Get Started</button>
+          <button class="btn btn-outline btn-lg">Learn More</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-number">10K+</span><span class="stat-label">Scholarships</span></div>
+          <div class="stat"><span class="stat-number">50K+</span><span class="stat-label">Students</span></div>
+          <div class="stat"><span class="stat-number">$100M+</span><span class="stat-label">In Funding</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="landing%20page.png" alt="Students">
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign In -->
+  <section id="signin" class="screen auth-screen">
+    <div class="auth-container">
+      <div class="auth-left">
+        <img src="Sign%20up%20screen.png" alt="ScholarBridge">
+      </div>
+      <div class="auth-right">
+        <div class="auth-form">
+          <div class="logo">
+            <img src="ScholarBridge.png" alt="ScholarBridge">
+            <span>ScholarBridge</span>
+          </div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your scholarship journey</p>
+          <form onsubmit="handleSignIn(event)">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" placeholder="Enter your password" required>
+            </div>
+            <div class="form-options">
+              <label class="checkbox">
+                <input type="checkbox"> Remember me
+              </label>
+              <a href="#">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          </form>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="navigate('signup')">Sign Up</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign Up -->
+  <section id="signup" class="screen auth-screen">
+    <div class="auth-container">
+      <div class="auth-left">
+        <img src="signup%201.png" alt="ScholarBridge">
+      </div>
+      <div class="auth-right">
+        <div class="auth-form">
+          <div class="logo">
+            <img src="ScholarBridge.png" alt="ScholarBridge">
+            <span>ScholarBridge</span>
+          </div>
+          <h2>Create Account</h2>
+          <p>Start your scholarship journey today</p>
+          <form onsubmit="handleSignUp(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Doe" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" placeholder="Confirm your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="navigate('signin')">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="screen">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="ScholarBridge.png" alt="ScholarBridge">
+        <span>ScholarBridge</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="navigate('dashboard')">
+          <span class="nav-icon">&#9632;</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('discover')">
+          <span class="nav-icon">&#9733;</span>
+          <span>Discover</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('myscholarships')">
+          <span class="nav-icon">&#9733;</span>
+          <span>My Scholarships</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('notifications')">
+          <span class="nav-icon">&#9993;</span>
+          <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('settings')">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" onclick="handleLogout()">Log Out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <div class="topbar-right">
+          <span class="notification-bell" onclick="navigate('notifications')">&#128276;</span>
+          <div class="user-profile" onclick="navigate('settings')">
+            <img src="Rectangle%201.png" alt="Profile">
+            <span>Alex Johnson</span>
+          </div>
+        </div>
+      </header>
+      <div class="dashboard-grid">
+        <div class="card stat-card">
+          <h3>Active Scholarships</h3>
+          <span class="stat-value">12</span>
+          <span class="stat-change up">+3 this week</span>
+        </div>
+        <div class="card stat-card">
+          <h3>Saved</h3>
+          <span class="stat-value">8</span>
+          <span class="stat-change">Keep exploring</span>
+        </div>
+        <div class="card stat-card">
+          <h3>Applied</h3>
+          <span class="stat-value">5</span>
+          <span class="stat-change up">+2 this month</span>
+        </div>
+        <div class="card stat-card">
+          <h3>Deadlines Soon</h3>
+          <span class="stat-value">3</span>
+          <span class="stat-change down">Act now!</span>
+        </div>
+      </div>
+      <div class="dashboard-sections">
+        <div class="card">
+          <div class="card-header">
+            <h2>Recommended for You</h2>
+            <a href="#" onclick="navigate('discover')">View All</a>
+          </div>
+          <div class="scholarship-list" id="recommended-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Upcoming Deadlines</h2>
+            <a href="#" onclick="navigate('myscholarships')">View All</a>
+          </div>
+          <div class="scholarship-list" id="deadline-list"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Discover -->
+  <section id="discover" class="screen">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="ScholarBridge.png" alt="ScholarBridge">
+        <span>ScholarBridge</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="navigate('dashboard')">
+          <span class="nav-icon">&#9632;</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item active" onclick="navigate('discover')">
+          <span class="nav-icon">&#9733;</span>
+          <span>Discover</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('myscholarships')">
+          <span class="nav-icon">&#9733;</span>
+          <span>My Scholarships</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('notifications')">
+          <span class="nav-icon">&#9993;</span>
+          <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('settings')">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" onclick="handleLogout()">Log Out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Discover Scholarships</h1>
+        <div class="topbar-right">
+          <span class="notification-bell" onclick="navigate('notifications')">&#128276;</span>
+          <div class="user-profile" onclick="navigate('settings')">
+            <img src="Rectangle%201.png" alt="Profile">
+            <span>Alex Johnson</span>
+          </div>
+        </div>
+      </header>
+      <div class="discover-filters">
+        <div class="search-bar">
+          <input type="text" placeholder="Search scholarships..." id="search-input" oninput="filterScholarships()">
+        </div>
+        <div class="filter-options">
+          <select id="filter-category" onchange="filterScholarships()">
+            <option value="all">All Categories</option>
+            <option value="Merit-Based">Merit-Based</option>
+            <option value="Need-Based">Need-Based</option>
+            <option value="STEM">STEM</option>
+            <option value="Arts">Arts</option>
+            <option value="Sports">Sports</option>
+          </select>
+          <select id="filter-amount" onchange="filterScholarships()">
+            <option value="all">Any Amount</option>
+            <option value="lt1000">Under $1,000</option>
+            <option value="1k-5k">$1,000 - $5,000</option>
+            <option value="5k-10k">$5,000 - $10,000</option>
+            <option value="gt10k">$10,000+</option>
+          </select>
+        </div>
+      </div>
+      <div class="discover-grid" id="discover-grid"></div>
+    </main>
+  </section>
+
+  <!-- My Scholarships -->
+  <section id="myscholarships" class="screen">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="ScholarBridge.png" alt="ScholarBridge">
+        <span>ScholarBridge</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="navigate('dashboard')">
+          <span class="nav-icon">&#9632;</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('discover')">
+          <span class="nav-icon">&#9733;</span>
+          <span>Discover</span>
+        </a>
+        <a href="#" class="nav-item active" onclick="navigate('myscholarships')">
+          <span class="nav-icon">&#9733;</span>
+          <span>My Scholarships</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('notifications')">
+          <span class="nav-icon">&#9993;</span>
+          <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('settings')">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" onclick="handleLogout()">Log Out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h1>My Scholarships</h1>
+        <div class="topbar-right">
+          <span class="notification-bell" onclick="navigate('notifications')">&#128276;</span>
+          <div class="user-profile" onclick="navigate('settings')">
+            <img src="Rectangle%201.png" alt="Profile">
+            <span>Alex Johnson</span>
+          </div>
+        </div>
+      </header>
+      <div class="my-scholarships-tabs">
+        <button class="tab active" onclick="switchScholarshipTab('saved')">Saved</button>
+        <button class="tab" onclick="switchScholarshipTab('applied')">Applied</button>
+        <button class="tab" onclick="switchScholarshipTab('shortlisted')">Shortlisted</button>
+      </div>
+      <div class="my-scholarships-grid" id="my-scholarships-grid"></div>
+    </main>
+  </section>
+
+  <!-- Notifications -->
+  <section id="notifications" class="screen">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="ScholarBridge.png" alt="ScholarBridge">
+        <span>ScholarBridge</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="navigate('dashboard')">
+          <span class="nav-icon">&#9632;</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('discover')">
+          <span class="nav-icon">&#9733;</span>
+          <span>Discover</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('myscholarships')">
+          <span class="nav-icon">&#9733;</span>
+          <span>My Scholarships</span>
+        </a>
+        <a href="#" class="nav-item active" onclick="navigate('notifications')">
+          <span class="nav-icon">&#9993;</span>
+          <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('settings')">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" onclick="handleLogout()">Log Out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Notifications</h1>
+        <div class="topbar-right">
+          <span class="notification-bell" onclick="navigate('notifications')">&#128276;</span>
+          <div class="user-profile" onclick="navigate('settings')">
+            <img src="Rectangle%201.png" alt="Profile">
+            <span>Alex Johnson</span>
+          </div>
+        </div>
+      </header>
+      <div class="notifications-list" id="notifications-list"></div>
+    </main>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="screen">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="ScholarBridge.png" alt="ScholarBridge">
+        <span>ScholarBridge</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="navigate('dashboard')">
+          <span class="nav-icon">&#9632;</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('discover')">
+          <span class="nav-icon">&#9733;</span>
+          <span>Discover</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('myscholarships')">
+          <span class="nav-icon">&#9733;</span>
+          <span>My Scholarships</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigate('notifications')">
+          <span class="nav-icon">&#9993;</span>
+          <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item active" onclick="navigate('settings')">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" onclick="handleLogout()">Log Out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Settings</h1>
+        <div class="topbar-right">
+          <span class="notification-bell" onclick="navigate('notifications')">&#128276;</span>
+          <div class="user-profile" onclick="navigate('settings')">
+            <img src="Rectangle%201.png" alt="Profile">
+            <span>Alex Johnson</span>
+          </div>
+        </div>
+      </header>
+      <div class="settings-content">
+        <div class="card">
+          <h2>Profile Settings</h2>
+          <form onsubmit="event.preventDefault()">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" value="Alex">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" value="Johnson">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" value="alex.johnson@example.com">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" value="+1 (555) 123-4567">
+            </div>
+            <button class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Preferences</h2>
+          <div class="preference-item">
+            <span>Email Notifications</span>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="preference-item">
+            <span>Deadline Reminders</span>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="preference-item">
+            <span>Recommendation Alerts</span>
+            <label class="toggle">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Scholarship Detail Modal -->
+  <div id="scholarship-modal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
